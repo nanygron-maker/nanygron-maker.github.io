@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registro de Ubicación</title>
+</head>
+<body>
+  <h2>Registrar Ubicación</h2>
+  <button onclick="obtenerUbicacion()">Enviar ubicación</button>
+
+  <p id="estado"></p>
+
+  <script>
+    function obtenerUbicacion() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(mostrarPosicion);
+      } else {
+        document.getElementById("estado").innerText = "No soporta GPS";
+      }
+    }
+
+    function mostrarPosicion(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("estado").innerText =
+        "Ubicación enviada: " + lat + ", " + lon;
+
+      console.log("Lat:", lat, "Lon:", lon);
+    }
+  </script>
+</body>
+</html>
